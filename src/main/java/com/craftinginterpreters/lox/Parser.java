@@ -1,5 +1,6 @@
 package com.craftinginterpreters.lox;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import static com.craftinginterpreters.lox.TokenType.*;
@@ -15,16 +16,50 @@ public class Parser {
     }
 
     private boolean isAtEnd(){
-        return current >= tokens.size();
+        return current >= tokens.size()|| peek().type == EOF;
     }
 
-    Expr parse() {
+    // A demo method to get the expression parsing up and running
+//    Expr parse() {
+//        try {
+//            return expression();
+//        } catch (ParseError error) {
+//            return null;
+//        }
+//    }
+
+    // Actual parsing method
+    List<Stmt> parse() {
+        List<Stmt> statements = new ArrayList<>();
+
         try {
-            return expression();
+            while (!isAtEnd()) {
+                statements.add(statement());
+            }
         } catch (ParseError error) {
             return null;
         }
+
+        return statements;
     }
+
+    private Stmt statement() {
+        return match(PRINT) ? printStatement() : expressionStatement();
+    }
+
+    private Stmt printStatement() {
+        Expr expr = expression();
+        consume(SEMICOLON, "Expect ';' after value ");
+        return new Stmt.Print(expr);
+    }
+
+    private Stmt expressionStatement() {
+        Expr expr = expression();
+        consume(SEMICOLON, "Expect ';' after expression ");
+        return new Stmt.Expression(expr);
+    }
+
+
 
     private Token previous(){
         return tokens.get(current-1);
@@ -36,7 +71,6 @@ public class Parser {
     }
 
     private Token peek(){
-        if(isAtEnd()){return null;}
         return tokens.get(current);
     }
 

@@ -24,6 +24,13 @@ public class GenerateAst {
                     types
             );
 
+            defineAst("/home/mohan/IdeaProjects/Jlox/src/main/java/com/craftinginterpreters/lox",
+                    "Stmt",
+                    Arrays.asList(
+                      "Expression : Expr expression",
+                      "Print : Expr expression"
+                    ));
+
             System.out.println("AST generated successfully!");
 
         } catch (IOException e) {

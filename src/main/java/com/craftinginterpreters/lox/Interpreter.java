@@ -1,12 +1,24 @@
 package com.craftinginterpreters.lox;
 
-public class Interpreter implements Expr.Visitor<Object>{
+import java.util.List;
+
+public class Interpreter implements Expr.Visitor<Object>, Stmt.Visitor<Void> {
 
     void interpret(Expr expression) {
         try {
             Object value = evaluate(expression);
             System.out.println(stringify(value));
         } catch (RuntimeError error) {
+            Lox.runtimeError(error);
+        }
+    }
+
+    void interpret(List<Stmt> statements) {
+        try{
+            for (Stmt statement : statements) {
+                statement.accept(this);
+            }
+        }catch(RuntimeError error){
             Lox.runtimeError(error);
         }
     }
@@ -72,6 +84,19 @@ public class Interpreter implements Expr.Visitor<Object>{
             case BANG -> !isTruthy(right);
             default -> null;
         };
+    }
+
+    @Override
+    public Void visitPrintStmt(Stmt.Print stmt) {
+        Object value = evaluate(stmt.expression);
+        System.out.println(stringify(value));
+        return null;
+    }
+
+    @Override
+    public Void visitExpressionStmt(Stmt.Expression stmt) {
+        evaluate(stmt.expression);
+        return null;
     }
 
     @Override
