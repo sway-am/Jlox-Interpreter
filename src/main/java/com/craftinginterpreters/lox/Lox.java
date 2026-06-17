@@ -9,7 +9,10 @@ import java.nio.file.Paths;
 import java.util.List;
 
 public class Lox {
-    public static final Interpreter interpreter = new Interpreter();
+
+    public static final Interpreter interpreter =
+            new Interpreter();
+
     static boolean hadError = false;
     static boolean hadRuntimeError = false;
 
@@ -48,15 +51,14 @@ public class Lox {
         Scanner scanner = new Scanner(source);
         List<Token> tokens = scanner.scanTokens();
 
-        if (hadError) return;   // <-- check immediately
+        if (hadError) return;
 
         Parser parser = new Parser(tokens);
-        List<Stmt> statements = parser.parse();
+        List<Stmt> statements =  parser.parse();
 
         if (hadError) return;
 
         interpreter.interpret(statements);
-//        System.out.println(new AstPrinter().print(expression));
     }
 
     static void error(int line, String message) {
