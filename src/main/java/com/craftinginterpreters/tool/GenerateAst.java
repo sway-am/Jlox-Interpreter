@@ -15,6 +15,7 @@ public class GenerateAst {
                     "Binary   : Expr left, Token operator, Expr right",
                     "Grouping : Expr expression",
                     "Literal  : Object value",
+                    "Logical  : Expr left, Token operator, Expr right",
                     "Unary    : Token operator, Expr right",
                     "Variable : Token name",
                     "Assign   : Token name, Expr value"
@@ -29,8 +30,11 @@ public class GenerateAst {
             defineAst("/home/mohan/IdeaProjects/Jlox/src/main/java/com/craftinginterpreters/lox",
                     "Stmt",
                     Arrays.asList(
-                      "Expression : Expr expression",
-                      "Print : Expr expression"
+                            "Expression : Expr expression",
+                            "If   :   Expr condition, Stmt thenBranch, Stmt elseBranch",
+                            "Print : Expr expression",
+                            "Var  : Token name, Expr initializer",
+                            "While : Expr condition, Stmt body"
                     ));
 
             System.out.println("AST generated successfully!");

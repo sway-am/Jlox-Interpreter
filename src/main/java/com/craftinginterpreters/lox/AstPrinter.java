@@ -100,6 +100,11 @@ public class AstPrinter implements Expr.Visitor<String> {
         );
     }
 
+    @Override
+    public String visitLogicalExpr(Expr.Logical logical) {
+        return "";
+    }
+
     private String parenthesize(
             String name,
             Expr... exprs

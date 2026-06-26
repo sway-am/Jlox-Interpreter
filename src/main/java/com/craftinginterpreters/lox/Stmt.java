@@ -18,6 +18,7 @@ abstract class Stmt {
         R visitWhileStmt(While stmt);
     }
 
+
     static class Block extends Stmt {
         final List<Stmt> statements;
 
